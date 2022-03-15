@@ -28,13 +28,44 @@ So the typical workflow is something like:
    * file can be read directly by paraview
    * file writer is provided by SEACAS library
 
- 
 ## Dependencies
 
 Given the workflow there are a large number of dependencies for TINerator.  Here we try to break them down around specific parts of the workflow with idea this should help us design appropriate tests.
 
-### 
+### Generic
 
+  * numpy
+  * boost
+  * scipy
+  * matplotlib
+  * pandas
+  * requests (generic html requests - could be for visualization or downloading data)
+  * sortedcontainers
+  * attrs
+  * libarchive
+  * h5py
+  * netCDF4
+  * xarray
+  * datashader
+  * colorcet
+  * rich
+  * snowy
+
+### GIS related
+
+  * gdal
+  * geopandas
+  * cartopy
+  * pyepsg
+  * descartes
+  * richdem
+
+### Meshing
+
+  * meshpy
+  * meshio
+  * Jigsaw - needs to be installed separately (see Dockerfile)
+  * Exodus (via SEACAS) - needs to be installed separately (see Dockerfile)
 
 ### Integration of Visualization with Jupyter Lab
 
@@ -55,6 +86,8 @@ and a few packages that may only be on pip.
  * vtk
  * pyvista
  * dash-vtk
+
+#### Jupyter-Dash Setup
 
 The jupyter-dash setup requires 
 
@@ -86,12 +119,6 @@ Other labextensions (built into JupyterLab)
    app dir: /Volumes/Data/packages/anaconda/Anaconda3-2021.11/share/jupyter/lab
         jupyterlab-dash v0.4.1 enabled OK
 ```
-
-
-
-
-
-
 
 
 # 
