@@ -56,10 +56,36 @@ and a few packages that may only be on pip.
  * pyvista
  * dash-vtk
 
+The jupyter-dash setup requires 
 
+  * nodejs (version 12.x)
 
+which may be installed on the system or through conda (I couldn't get conda stuff to work). 
 
+Once these are installed you then need to rebuild jupyterlab
 
+```
+jupyter lab build
+```
+
+Check that it is installed:
+
+```
+jupyter labextension list
+```
+Should show something like
+
+```
+moulton@pn2003009 repos % jupyter labextension list
+JupyterLab v3.2.9
+/packages/anaconda/Anaconda3-2021.11/share/jupyter/labextensions
+        jupyterlab-plotly v5.6.0 enabled OK
+        @jupyter-widgets/jupyterlab-manager v3.0.0 enabled OK (python, jupyterlab_widgets)
+
+Other labextensions (built into JupyterLab)
+   app dir: /Volumes/Data/packages/anaconda/Anaconda3-2021.11/share/jupyter/lab
+        jupyterlab-dash v0.4.1 enabled OK
+```
 
 
 
