@@ -141,6 +141,24 @@ Other labextensions (built into JupyterLab)
 ## Testing
 It's not clear if there's any real builtin testing within the TINerator code base.  But to get started there are a couple of smoke tests you can do before jumping into the notebooks that highlight capabilities.
 
+### GDAL
+GDAL is a translator library for raster and vector geospatial data formats. It provides a python interface, but some folks have written parts of their own interface (e.g., fiona, rasterio), which can cause some awkward problems.  We don't use fiona directly, but richdem does, so that may cause some issues.  
+
+We don't have a good sense for what version works best with which Anaconda/python environment. But the most basic smoke test is to be able to load the module. For example, can you run
+
+```
+moulton@pn2003009 data % ipython
+Python 3.8.12 | packaged by conda-forge | (default, Jan 30 2022, 23:33:09)
+Type 'copyright', 'credits' or 'license' for more information
+IPython 8.1.1 -- An enhanced Interactive Python. Type '?' for help.
+
+In [1]: import osgeo.gdal
+
+In [2]: from osgeo import ogr, gdal, gdal_array
+
+```
+It would be great if there were some tests to exercise the code too, but I haven't found them yet.
+
 ### Jupyter-Dash
 To test the jupyter-dash configuration, run the ``Getting Started`` notebook from their website
 
@@ -157,7 +175,36 @@ jupyter lab
 
 From Jupyterlab, go into notebooks folder and run getting_started.ipynb (skip the step of detecting the proxy).  You should have a basic visualization inlined, and you should be able to see it separately in the browser as well.
 
+**NOTE: I have not got jupyter-dash to start the dash server (http://127.0.0.1:8050/) when I'm on LANL VPN.**
 
+
+### TINerator
+With all of the above working, it's time to see if you can load the tinerator module.  Make sure you set your python path
+
+```
+   export PYTHONPATH=<TINerator_REPO_DIR>/src:${PYTHONPATH}
+```
+
+Then you should be able to load the tinerator module
+
+```
+moulton@pn2003009 data % ipython
+Python 3.8.12 | packaged by conda-forge | (default, Jan 30 2022, 23:33:09)
+Type 'copyright', 'credits' or 'license' for more information
+IPython 8.1.1 -- An enhanced Interactive Python. Type '?' for help.
+
+In [1]: import tinerator as tin
+   ...: from tinerator import examples
+OMP: Info #271: omp_set_nested routine deprecated, please use omp_set_max_active_levels instead.
+```
+
+At this point you can run JupyterLab and take a look at one of the notebooks
+
+```
+cd <TINerator_REPO_DIR>
+jupyter lab
+```
+This will bring up jupyter lab in a web browser. You can then go into examples and try to run examples/notebooks/CaseStudy-Borden.ipynb.  This appears to be almost working (if VPN is off).  Although, it's not clear how openstreetmap affects things here, as we don't really have any location for Borden in it's metadata.  
 
 
 
