@@ -136,6 +136,25 @@ Other labextensions (built into JupyterLab)
 
 ## Installation
 
+### Conda/PIP
+
+### TPLs: Jigsaw and ExodusII
+
+Daniel wrote a script that is pretty straightforward to drive the standard installation of Jigsaw and ExodusII (from SEACAS). The script is util/build-tpls.sh.  In most cases you just need to set two environment variables
+
+```
+TPL_ROOT_DIR - where you want the tpl downloads, build, and install to be located.
+CONDA_PREFIX - where your conda installation is located
+``` 
+Run the script and as 
+
+```
+./build-tpls.sh -j -e
+```
+
+to build jigsaw and ExodusII libraries/modules. To test see the TINerator test below. 
+
+
 <a name="testing"/>
 
 ## Testing
