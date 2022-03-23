@@ -37,7 +37,7 @@ conda create -n tinerator -c conda-forge python=3.7 numpy boost scipy matplotlib
 requests sortedcontainers attrs libarchive h5py netCDF4 xarray datashader colorcet rich \
 gdal geopandas cartopy pyepsg descartes richdem \
 meshpy meshio \
-vtk \
+vtk pyvista \
 jupyterlab \
 plotly jupyter-dash
 ```
@@ -70,3 +70,4 @@ Other labextensions (built into JupyterLab)
 Issues:
 
  - `import osgeo.gdal` does not work, get [error described here](https://gis.stackexchange.com/questions/316682/gdal-installation-on-mac-osx-via-conda-fails-linked-due-to-libpoppler-and-font)
+ - getting error when trying to import `tinerator` module in ipython; traceback through visualize init, some server settings variables aren't being set.
