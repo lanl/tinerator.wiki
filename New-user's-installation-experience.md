@@ -30,7 +30,7 @@ Build ExodusII
 
 ## Create local conda environment with *most* needed packages
 
-The following took me awhile (~1hr) to solve the environment, but it got there.
+The following took me awhile (~1hr) to solve the environment, but it got there. **Update: Tried creating a fresh environment as above, this time only took ~10 min**
 
 ```
 conda create -n tinerator -c conda-forge python=3.7 numpy boost scipy matplotlib pandas \
