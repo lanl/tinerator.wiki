@@ -38,8 +38,7 @@ requests sortedcontainers attrs libarchive h5py netCDF4 xarray datashader colorc
 gdal geopandas cartopy pyepsg descartes richdem \
 meshpy meshio \
 vtk pyvista \
-jupyterlab \
-plotly jupyter-dash
+plotly jupyterlab jupyter-dash
 ```
 
 To install the correct version of `Node.js` needed for `jupyterlab`, need an extra flag (this installed 12.4.0):
