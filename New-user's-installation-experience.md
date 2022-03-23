@@ -38,8 +38,34 @@ requests sortedcontainers attrs libarchive h5py netCDF4 xarray datashader colorc
 gdal geopandas cartopy pyepsg descartes richdem \
 meshpy meshio \
 vtk \
+jupyterlab \
 plotly jupyter-dash
 ```
+
+To install the correct version of `Node.js` needed for `jupyterlab`, need an extra flag (this installed 12.4.0):
+
+```
+conda activate tinerator
+conda install nodejs -c conda-forge --repodata-fn=repodata.json
+```
+
+I was then able to build jupyterlab:
+
+`jupyter lab build`
+
+and verified with:
+
+```
+jupyter labextension list
+JupyterLab v3.3.2
+/Users/dcomeau/miniconda3/envs/tinerator/share/jupyter/labextensions
+        jupyterlab-plotly v5.6.0 enabled OK
+
+Other labextensions (built into JupyterLab)
+   app dir: /Users/dcomeau/miniconda3/envs/tinerator/share/jupyter/lab
+        jupyterlab-dash v0.4.1 enabled OK
+```
+
 
 Issues:
 
